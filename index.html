@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>树 · 独立站助手</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink:     #342d2d;
+      --paper:   #F8F8F6;
+      --accent:  #3A6B45;
+      --accent2: #5A9468;
+      --mid:     #6B6B6B;
+      --light:   #E8EDE9;
+      --border:  #D8DDD9;
+      --white:   #FFFFFF;
+      --font:    'Noto Serif SC', serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background:var(--paper); color:var(--ink); font-family:var(--font); line-height:1.7; overflow-x:hidden; }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 56px; height:68px;
+      background:rgba(248,248,246,0.94); backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-logo { font-size:20px; font-weight:700; color:var(--ink); text-decoration:none; letter-spacing:0.08em; }
+    .nav-logo-sub { font-size:12px; font-weight:300; color:var(--mid); margin-left:10px; letter-spacing:0.12em; }
+    .nav-links { display:flex; gap:40px; list-style:none; }
+    .nav-links a { font-size:14px; font-weight:400; color:var(--mid); text-decoration:none; letter-spacing:0.06em; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--accent); }
+    .nav-cta { font-size:13px; font-weight:500; background:var(--accent); color:var(--white); padding:10px 24px; border-radius:2px; text-decoration:none; letter-spacing:0.08em; transition:background 0.2s; }
+    .nav-cta:hover { background:var(--accent2); }
+
+    /* HERO */
+    .hero {
+      min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+      padding:120px 56px 80px; border-bottom:1px solid var(--border);
+      background: linear-gradient(160deg, #F8F8F6 60%, #EEF3EF 100%);
+    }
+    .hero-eyebrow { font-size:12px; font-weight:300; letter-spacing:0.22em; color:var(--accent); margin-bottom:36px; }
+    .hero-headline { font-size:clamp(48px,7vw,96px); font-weight:700; line-height:1.05; letter-spacing:-0.01em; color:var(--ink); max-width:820px; }
+    .hero-divider { width:48px; height:2px; background:var(--accent); margin:40px 0; }
+    .hero-desc { font-size:17px; color:var(--mid); max-width:480px; line-height:1.9; font-weight:300; }
+    .hero-actions { display:flex; gap:16px; margin-top:48px; }
+    .btn-primary { font-size:14px; font-weight:500; background:var(--accent); color:var(--white); padding:14px 36px; border-radius:2px; text-decoration:none; letter-spacing:0.08em; transition:background 0.2s; }
+    .btn-primary:hover { background:var(--accent2); }
+    .btn-ghost { font-size:14px; font-weight:400; background:transparent; color:var(--ink); padding:14px 36px; border-radius:2px; border:1px solid var(--border); text-decoration:none; letter-spacing:0.08em; transition:border-color 0.2s; }
+    .btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
+
+    /* MARQUEE */
+    .marquee-wrap { overflow:hidden; padding:16px 0; background:var(--accent); }
+    .marquee-track { display:flex; animation:marquee 24s linear infinite; white-space:nowrap; }
+    .marquee-item { font-size:12px; font-weight:300; letter-spacing:0.18em; color:rgba(255,255,255,0.6); padding:0 40px; flex-shrink:0; }
+    .marquee-dot { color:rgba(255,255,255,0.3); padding:0 8px; flex-shrink:0; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* SECTION BASE */
+    .section { padding:100px 56px; }
+    .section-label { font-size:11px; font-weight:500; letter-spacing:0.2em; color:var(--accent); text-transform:uppercase; margin-bottom:56px; display:flex; align-items:center; gap:14px; }
+    .section-label::after { content:''; width:36px; height:1px; background:var(--accent); }
+
+    /* SERVICES */
+    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+    .service-card { background:var(--paper); padding:52px 44px; transition:background 0.25s; }
+    .service-card:hover { background:var(--white); }
+    .service-num { font-size:11px; font-weight:500; color:var(--accent); letter-spacing:0.16em; margin-bottom:28px; }
+    .service-title { font-size:22px; font-weight:700; color:var(--ink); margin-bottom:18px; line-height:1.4; }
+    .service-desc { font-size:14px; color:var(--mid); line-height:2; font-weight:300; }
+    .service-tags { margin-top:28px; display:flex; flex-wrap:wrap; gap:8px; }
+    .tag { font-size:11px; font-weight:400; padding:4px 12px; border:1px solid var(--border); color:var(--mid); border-radius:2px; letter-spacing:0.08em; }
+
+    /* PROCESS */
+    .process-section { padding:100px 56px; background:var(--ink); }
+    .process-section .section-label { color:var(--accent2); }
+    .process-section .section-label::after { background:var(--accent2); }
+    .process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:48px; }
+    .process-step-num { font-size:56px; font-weight:700; color:rgba(255,255,255,0.05); line-height:1; margin-bottom:20px; }
+    .process-step-title { font-size:17px; font-weight:600; color:var(--white); margin-bottom:12px; }
+    .process-step-desc { font-size:13px; color:rgba(255,255,255,0.4); line-height:2; font-weight:300; }
+
+    /* WHY */
+    .why-section { padding:100px 56px; border-top:1px solid var(--border); }
+    .why-layout { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+    .why-left h2 { font-size:clamp(30px,3.5vw,48px); font-weight:700; line-height:1.2; color:var(--ink); }
+    .why-left p { margin-top:24px; font-size:15px; color:var(--mid); line-height:2; font-weight:300; max-width:400px; }
+    .why-right { display:flex; flex-direction:column; }
+    .why-item { padding:28px 0; border-bottom:1px solid var(--border); display:flex; gap:24px; align-items:flex-start; }
+    .why-item:first-child { border-top:1px solid var(--border); }
+    .why-icon { font-size:20px; flex-shrink:0; width:36px; padding-top:3px; }
+    .why-item-title { font-size:15px; font-weight:600; margin-bottom:6px; color:var(--ink); }
+    .why-item-desc { font-size:13px; color:var(--mid); line-height:1.9; font-weight:300; }
+
+    /* CASES */
+    .cases-section { padding:100px 56px; border-top:1px solid var(--border); }
+    .cases-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .case-card { border:1px solid var(--border); border-radius:2px; overflow:hidden; transition:border-color 0.25s, transform 0.25s; }
+    .case-card:hover { border-color:var(--accent); transform:translateY(-4px); }
+    .case-thumb { height:180px; display:flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:0.16em; color:rgba(255,255,255,0.2); }
+    .case-thumb.t1 { background:linear-gradient(135deg,#d4e5d8,#3A6B4520); }
+    .case-thumb.t2 { background:linear-gradient(135deg,#d4e5d8,#5A946820); }
+    .case-thumb.t3 { background:linear-gradient(135deg,#d4e5d8,#c5dccb20); }
+    .case-body { padding:28px; }
+    .case-cat { font-size:11px; letter-spacing:0.14em; color:var(--accent); margin-bottom:10px; font-weight:500; }
+    .case-title { font-size:16px; font-weight:700; margin-bottom:10px; color:var(--ink); }
+    .case-desc { font-size:13px; color:var(--mid); line-height:1.9; font-weight:300; }
+    .case-result { margin-top:16px; font-size:12px; font-weight:600; color:var(--accent); letter-spacing:0.06em; }
+
+    /* CONTACT */
+    .contact-section { padding:100px 56px; border-top:1px solid var(--border); background:linear-gradient(160deg,#F8F8F6,#EEF3EF); }
+    .contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+    .contact-left h2 { font-size:clamp(28px,3vw,44px); font-weight:700; color:var(--ink); line-height:1.2; margin-bottom:20px; }
+    .contact-left p { font-size:15px; color:var(--mid); line-height:2; font-weight:300; margin-bottom:36px; }
+    .contact-info { display:flex; flex-direction:column; gap:16px; }
+    .contact-item { display:flex; align-items:center; gap:14px; font-size:14px; color:var(--mid); }
+    .contact-item a { color:var(--accent); text-decoration:none; }
+    .contact-item a:hover { text-decoration:underline; }
+    .contact-icon { font-size:18px; width:28px; flex-shrink:0; }
+    .contact-right { display:flex; flex-direction:column; align-items:center; gap:16px; }
+    .qr-box {
+      width:220px; height:220px; border:1px solid var(--border); border-radius:4px;
+      background:var(--white); display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:12px;
+    }
+    .qr-placeholder { width:160px; height:160px; background:var(--light); border-radius:2px; display:flex; align-items:center; justify-content:center; }
+    .qr-placeholder svg { opacity:0.25; }
+    .qr-label { font-size:13px; color:var(--mid); font-weight:300; letter-spacing:0.08em; }
+    .qr-hint { font-size:12px; color:var(--mid); opacity:0.6; text-align:center; line-height:1.7; font-weight:300; }
+
+    /* CTA BAR */
+    .cta-section { padding:100px 56px; background:var(--accent); text-align:center; }
+    .cta-section h2 { font-size:clamp(32px,4vw,56px); font-weight:700; color:var(--white); line-height:1.15; margin-bottom:20px; }
+    .cta-section p { font-size:16px; color:rgba(255,255,255,0.65); margin-bottom:40px; font-weight:300; }
+    .btn-white { font-size:14px; font-weight:500; background:var(--white); color:var(--accent); padding:16px 44px; border-radius:2px; text-decoration:none; letter-spacing:0.1em; display:inline-block; transition:opacity 0.2s; }
+    .btn-white:hover { opacity:0.9; }
+
+    /* FOOTER */
+    footer { padding:36px 56px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+    .footer-logo { font-size:16px; font-weight:700; color:var(--ink); letter-spacing:0.08em; }
+    footer p { font-size:12px; color:var(--mid); font-weight:300; }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      nav{padding:0 20px;} .nav-links{display:none;}
+      .hero,.section,.why-section,.cases-section,.process-section,.contact-section,.cta-section{padding:64px 20px;}
+      .hero-headline{font-size:40px;}
+      .hero-actions{flex-direction:column;}
+      .services-grid,.process-grid,.why-layout,.cases-grid,.contact-layout{grid-template-columns:1fr; gap:32px;}
+      footer{flex-direction:column; gap:10px; text-align:center; padding:28px 20px;}
+      .contact-right{margin-top:8px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">树<span class="nav-logo-sub">独立站助手</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">服务</a></li>
+    <li><a href="#process">流程</a></li>
+    <li><a href="#cases">案例</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">免费咨询</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">外贸独立站设计与搭建</p>
+  <h1 class="hero-headline">为外贸企业<br>搭建专属独立站</h1>
+  <div class="hero-divider"></div>
+  <p class="hero-desc">我们专注独立站的设计与搭建，帮助外贸企业摆脱平台依赖，建立属于自己的线上销售渠道，直接触达全球买家。</p>
+  <div class="hero-actions">
+    <a href="#cases" class="btn-primary">查看案例</a>
+    <a href="#contact" class="btn-ghost">联系我们</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">独立站设计</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Shopify搭建</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">页面视觉</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">移动端适配</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">产品展示页</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">多语言支持</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">WooCommerce</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">外贸电商</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">独立站设计</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Shopify搭建</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">页面视觉</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">移动端适配</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">产品展示页</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">多语言支持</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">WooCommerce</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">外贸电商</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <p class="section-label">我们的服务</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <p class="service-num">01</p>
+      <h3 class="service-title">独立站视觉设计</h3>
+      <p class="service-desc">根据你的品牌调性和目标市场，设计符合海外买家审美的视觉风格，包括首页、产品页、详情页的完整视觉方案。</p>
+      <div class="service-tags">
+        <span class="tag">品牌视觉</span>
+        <span class="tag">页面设计</span>
+        <span class="tag">Banner设计</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <p class="service-num">02</p>
+      <h3 class="service-title">独立站开发搭建</h3>
+      <p class="service-desc">将设计方案落地为可运营的独立站，支持 Shopify、WooCommerce 等主流平台，完整交付后台权限，你可以自行管理更新。</p>
+      <div class="service-tags">
+        <span class="tag">Shopify</span>
+        <span class="tag">WooCommerce</span>
+        <span class="tag">移动端适配</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <p class="service-num">03</p>
+      <h3 class="service-title">产品页面优化</h3>
+      <p class="service-desc">针对已有独立站的产品详情页、落地页进行设计优化，提升页面的专业感和信任度，帮助提高访客的购买转化率。</p>
+      <div class="service-tags">
+        <span class="tag">产品详情页</span>
+        <span class="tag">落地页</span>
+        <span class="tag">转化优化</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <p class="section-label">合作流程</p>
+  <div class="process-grid">
+    <div class="process-step">
+      <p class="process-step-num">01</p>
+      <h4 class="process-step-title">需求沟通</h4>
+      <p class="process-step-desc">了解你的产品类目、目标市场和竞争对手，明确网站的定位、风格方向和核心功能需求。</p>
+    </div>
+    <div class="process-step">
+      <p class="process-step-num">02</p>
+      <h4 class="process-step-title">设计出稿</h4>
+      <p class="process-step-desc">输出完整视觉设计稿，包括首页、产品页等核心页面，确认无误后进入开发阶段。</p>
+    </div>
+    <div class="process-step">
+      <p class="process-step-num">03</p>
+      <h4 class="process-step-title">开发上线</h4>
+      <p class="process-step-desc">按照设计稿完成开发，进行多设备测试，确认效果后正式上线，全程同步进度。</p>
+    </div>
+    <div class="process-step">
+      <p class="process-step-num">04</p>
+      <h4 class="process-step-title">交付完成</h4>
+      <p class="process-step-desc">交付网站后台账号和所有设计源文件，提供基础操作培训，网站完全归你所有。</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-section">
+  <div class="why-layout">
+    <div class="why-left">
+      <p class="section-label">为什么选我们</p>
+      <h2>专注设计与搭建，把每一个站做好</h2>
+      <p>我们不做流量运营，不做广告投放，只专注把独立站的视觉和搭建做到位。一个好看、好用、能留住访客的网站，是外贸转化的第一步。</p>
+    </div>
+    <div class="why-right">
+      <div class="why-item">
+        <span class="why-icon"></span>
+        <div>
+          <p class="why-item-title">专注外贸，理解海外买家</p>
+          <p class="why-item-desc">熟悉欧美、东南亚市场的审美偏好和信任逻辑，设计出真正符合目标市场的网站，而不是把国内风格直接搬过去。</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-icon"></span>
+        <div>
+          <p class="why-item-title">完整交付，不留依赖</p>
+          <p class="why-item-desc">项目完成后交付全部后台权限和设计源文件，你可以自行修改和运营，不需要持续付费给我们维护。</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-icon"></span>
+        <div>
+          <p class="why-item-title">移动端优先，全设备适配</p>
+          <p class="why-item-desc">海外买家大量通过手机浏览和下单，所有网站均进行严格的移动端适配测试，保证在各种设备上显示正常。</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-icon">💬</span>
+        <div>
+          <p class="why-item-title">沟通透明，进度同步</p>
+          <p class="why-item-desc">每个阶段完成后主动同步进度，有问题随时沟通，不让你等到最后才发现方向跑偏。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="cases-section" id="cases">
+  <p class="section-label">近期案例</p>
+  <div class="cases-grid">
+    <div class="case-card">
+      <div class="case-thumb t1">案例 01</div>
+      <div class="case-body">
+        <p class="case-cat">五金配件 · 欧洲市场</p>
+        <h3 class="case-title">某五金出口商独立站</h3>
+        <p class="case-desc">为主攻德国市场的五金出口商搭建英德双语 Shopify 独立站，简洁工业风视觉设计，突出产品专业性与认证资质。</p>
+        <p class="case-result">15个工作日完成交付</p>
+      </div>
+    </div>
+    <div class="case-card">
+      <div class="case-thumb t2">案例 02</div>
+      <div class="case-body">
+        <p class="case-cat">家居装饰 · 北美市场</p>
+        <h3 class="case-title">家居品牌独立站重设计</h3>
+        <p class="case-desc">对原有独立站进行全面视觉升级，重新设计首页和产品详情页，更贴合北美消费者的审美，页面加载速度同步优化。</p>
+        <p class="case-result">视觉全面升级，留存时长提升</p>
+      </div>
+    </div>
+    <div class="case-card">
+      <div class="case-thumb t3">案例 03</div>
+      <div class="case-body">
+        <p class="case-cat">服装配饰 · 东南亚市场</p>
+        <h3 class="case-title">服装品牌 WooCommerce 站</h3>
+        <p class="case-desc">从零搭建 WooCommerce 独立站，设计风格年轻化，支持多尺码选择和多图展示，完整交付后台，客户自行上架产品。</p>
+        <p class="case-result">完整交付，客户自主运营</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-layout">
+    <div class="contact-left">
+      <p class="section-label">联系我们</p>
+      <h2>免费咨询，告诉我你的需求</h2>
+      <p>无论你是刚开始考虑做独立站，还是已有网站想要升级改版，欢迎直接联系，我们会在一个工作日内回复。</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-icon"></span>
+          <span>邮件：<a href="mailto:corly4399@gmail.com">corly4399@gmail.com</a></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon"></span>
+          <span>微信：扫描右侧二维码添加好友</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon"></span>
+          <span>回复时间：工作日 9:00 — 21:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="qr-box">
+        <div class="qr-placeholder">
+          <!-- 二维码占位图标 -->
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="28" height="28" rx="2" stroke="#3A6B45" stroke-width="3" fill="none"/>
+            <rect x="12" y="12" width="12" height="12" rx="1" fill="#3A6B45"/>
+            <rect x="48" y="4" width="28" height="28" rx="2" stroke="#3A6B45" stroke-width="3" fill="none"/>
+            <rect x="56" y="12" width="12" height="12" rx="1" fill="#3A6B45"/>
+            <rect x="4" y="48" width="28" height="28" rx="2" stroke="#3A6B45" stroke-width="3" fill="none"/>
+            <rect x="12" y="56" width="12" height="12" rx="1" fill="#3A6B45"/>
+            <rect x="48" y="48" width="8" height="8" rx="1" fill="#3A6B45"/>
+            <rect x="60" y="48" width="8" height="8" rx="1" fill="#3A6B45"/>
+            <rect x="48" y="60" width="8" height="8" rx="1" fill="#3A6B45"/>
+            <rect x="60" y="60" width="8" height="8" rx="1" fill="#3A6B45"/>
+          </svg>
+        </div>
+        <p class="qr-label">微信扫码添加</p>
+      </div>
+      <p class="qr-hint">将此处替换为你的微信二维码图片<br>建议尺寸 400×400px</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>准备好建站了吗？</h2>
+  <p>告诉我你的产品和目标市场，我们来帮你规划</p>
+  <a href="mailto:corly4399@gmail.com" class="btn-white">立即发送邮件</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">树 · 独立站助手</span>
+  <p>专注外贸独立站设计与搭建</p>
+  <p>© 2025 树独立站助手</p>
+</footer>
+
+</body>
+</html>
